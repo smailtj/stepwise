@@ -4,9 +4,10 @@ import { Progress } from "./ui/progress";
 
 interface DashboardProps {
   onCreateProject: () => void;
+  onOpenBookingAgent?: () => void;
 }
 
-export function Dashboard({ onCreateProject }: DashboardProps) {
+export function Dashboard({ onCreateProject, onOpenBookingAgent }: DashboardProps) {
   return (
     <div className="p-6 space-y-6 bg-[#F8FAFC] min-h-screen">
       {/* Header */}
@@ -81,13 +82,23 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
         </Card>
       </div>
 
-      {/* Create Project Button */}
-      <Button 
-        onClick={onCreateProject}
-        className="w-full bg-[#2563EB] hover:bg-[#1d4ed8] text-white py-4 rounded-xl font-medium text-base"
-      >
-        ➕ CREATE NEW PROJECT ANALYSIS
-      </Button>
+      {/* Action Buttons */}
+      <div className="space-y-3">
+        <Button 
+          onClick={onCreateProject}
+          className="w-full bg-[#2563EB] hover:bg-[#1d4ed8] text-white py-4 rounded-xl font-medium text-base"
+        >
+          ➕ CREATE NEW PROJECT ANALYSIS
+        </Button>
+        {onOpenBookingAgent && (
+          <Button 
+            onClick={onOpenBookingAgent}
+            className="w-full bg-[#7C3AED] hover:bg-[#6d28d9] text-white py-4 rounded-xl font-medium text-base"
+          >
+            📞 BOOKING CONFIRMATION AGENT
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
