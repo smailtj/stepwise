@@ -4,9 +4,8 @@ import { ProjectIntake } from './components/project-intake';
 import { AIProcessing } from './components/ai-processing';
 import { ProjectRoadmap } from './components/project-roadmap';
 import { FocusSession } from './components/focus-session';
-import { BookingConfirmationAgent } from './components/booking-confirmation-agent';
 
-type Screen = 'dashboard' | 'intake' | 'processing' | 'roadmap' | 'session' | 'booking-agent';
+type Screen = 'dashboard' | 'intake' | 'processing' | 'roadmap' | 'session';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('dashboard');
@@ -14,7 +13,7 @@ export default function App() {
   const renderScreen = () => {
     switch (currentScreen) {
       case 'dashboard':
-        return <Dashboard onCreateProject={() => setCurrentScreen('intake')} onOpenBookingAgent={() => setCurrentScreen('booking-agent')} />;
+        return <Dashboard onCreateProject={() => setCurrentScreen('intake')} />;
       case 'intake':
         return (
           <ProjectIntake 
@@ -33,10 +32,8 @@ export default function App() {
         );
       case 'session':
         return <FocusSession onBack={() => setCurrentScreen('dashboard')} />;
-      case 'booking-agent':
-        return <BookingConfirmationAgent onBack={() => setCurrentScreen('dashboard')} />;
       default:
-        return <Dashboard onCreateProject={() => setCurrentScreen('intake')} onOpenBookingAgent={() => setCurrentScreen('booking-agent')} />;
+        return <Dashboard onCreateProject={() => setCurrentScreen('intake')} />;
     }
   };
 
