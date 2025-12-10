@@ -5,160 +5,118 @@ import { Textarea } from "./ui/textarea";
 import { useState } from "react";
 
 interface ProjectIntakeProps {
-  onGenerateRoadmap: () => void;
+  onGenerateRoadmap: (description: string) => void; // Updated to accept string
   onBack: () => void;
+  initialProject?: {
+    id?: string;
+    title?: string;
+    description?: string;
+  };
+  onSave?: (project: { id?: string; title: string; description?: string }) => void;
 }
 
-export function ProjectIntake({ onGenerateRoadmap, onBack }: ProjectIntakeProps) {
-  const [projectType, setProjectType] = useState("Academic");
+export function ProjectIntake({
+  onGenerateRoadmap,
+  onBack,
+  initialProject,
+  onSave,
+}: ProjectIntakeProps) {
+  const [projectType, setProjectType] = useState(initialProject?.title ?? "Academic");
   const [priority, setPriority] = useState("High");
   const [timeline, setTimeline] = useState("4-6 weeks");
   const [description, setDescription] = useState(
-    "Develop comprehensive literature review and research paper on sustainable urban development for Environmental Studies 401, requiring 15 pages, academic sources, and APA formatting compliance."
+    initialProject?.description ??
+      "Develop comprehensive literature review and research paper covering 15 pages, academic sources, and APA formatting compliance."
   );
 
   return (
-    <div className="p-6 space-y-6 bg-[#F8FAFC] min-h-screen">
-      {/* Header */}
-      <div className="space-y-2">
-        <button 
-          onClick={onBack}
-          className="text-[#2563EB] mb-2 flex items-center gap-2"
-        >
-          ← Back
-        </button>
-        <h1 className="text-lg font-semibold text-[#1E293B]">PROJECT INTAKE FORM</h1>
-        <p className="text-sm text-[#64748B]">AI WORKFLOW OPTIMIZATION</p>
-        <div className="h-1 bg-gradient-to-r from-[#2563EB] to-[#7C3AED] rounded-full"></div>
-      </div>
-
-      {/* Selection Cards */}
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <div className="text-center">
-            <div className="text-lg mb-2">📁</div>
-            <div className="text-xs font-medium text-[#64748B] mb-2">Project Type</div>
-            <Select value={projectType} onValueChange={setProjectType}>
-              <SelectTrigger className="w-full h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Academic">Academic</SelectItem>
-                <SelectItem value="Business">Business</SelectItem>
-                <SelectItem value="Personal">Personal</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </Card>
-
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <div className="text-center">
-            <div className="text-lg mb-2">⚡</div>
-            <div className="text-xs font-medium text-[#64748B] mb-2">Priority</div>
-            <Select value={priority} onValueChange={setPriority}>
-              <SelectTrigger className="w-full h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="High">High</SelectItem>
-                <SelectItem value="Medium">Medium</SelectItem>
-                <SelectItem value="Low">Low</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </Card>
-
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <div className="text-center">
-            <div className="text-lg mb-2">📅</div>
-            <div className="text-xs font-medium text-[#64748B] mb-2">Timeline</div>
-            <Select value={timeline} onValueChange={setTimeline}>
-              <SelectTrigger className="w-full h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1-2 weeks">1-2 weeks</SelectItem>
-                <SelectItem value="4-6 weeks">4-6 weeks</SelectItem>
-                <SelectItem value="2-3 months">2-3 months</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </Card>
-      </div>
-
-      {/* Main Objective */}
-      <div className="space-y-3">
-        <h3 className="font-semibold text-[#1E293B]">MAIN OBJECTIVE DESCRIPTION</h3>
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <Textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="min-h-[120px] border-0 resize-none text-sm p-0 focus-visible:ring-0"
-            placeholder="Describe your project objective..."
-          />
-          <div className="text-xs text-[#64748B] mt-2">Character count: {description.length}/500</div>
-        </Card>
-      </div>
-
-      {/* Success Criteria */}
-      <div className="space-y-3">
-        <h3 className="font-semibold text-[#1E293B]">SUCCESS CRITERIA</h3>
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <div className="space-y-2 text-sm">
-            <div className="flex items-start gap-2">
-              <span className="text-[#10B981] mt-1">•</span>
-              <span className="text-[#1E293B]">15-page paper with proper structure</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-[#10B981] mt-1">•</span>
-              <span className="text-[#1E293B]">Minimum 20 academic sources</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-[#10B981] mt-1">•</span>
-              <span className="text-[#1E293B]">APA 7th edition formatting</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-[#10B981] mt-1">•</span>
-              <span className="text-[#1E293B]">Submission by December 10, 2024</span>
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Resource Constraints */}
-      <div className="space-y-3">
-        <h3 className="font-semibold text-[#1E293B]">RESOURCE CONSTRAINTS</h3>
-        <Card className="p-4 bg-white border-[#E2E8F0] rounded-xl shadow-sm">
-          <p className="text-sm text-[#1E293B]">
-            Available: 2 hours daily, Access to university library databases, Reference management software
-          </p>
-        </Card>
-      </div>
-
-      {/* AI Status */}
-      <Card className="p-4 bg-gradient-to-r from-[#2563EB]/10 to-[#7C3AED]/10 border-[#2563EB]/20 rounded-xl">
-        <div className="flex items-center gap-3">
-          <span className="text-xl">🔍</span>
+    <div className="ios-screen h-screen flex flex-col bg-[#f3f4f6]">
+      <div className="p-4">
+        <div className="ios-nav flex items-center gap-3">
+          <button onClick={onBack} className="text-ios-primary text-sm">
+            ← Back
+          </button>
           <div>
-            <div className="font-medium text-[#1E293B]">AI ANALYSIS STATUS: Ready to process</div>
-            <div className="text-sm text-[#64748B]">complex academic requirements and generate phased plan</div>
+            <p className="ios-nav-small uppercase tracking-wide text-[0.6rem] text-slate-400">
+              Project intake
+            </p>
+            <p className="ios-nav-title text-base font-semibold">Describe your work</p>
           </div>
         </div>
-      </Card>
+      </div>
 
-      {/* Action Buttons */}
-      <div className="space-y-3">
-        <Button 
-          onClick={onGenerateRoadmap}
-          className="w-full bg-[#2563EB] hover:bg-[#1d4ed8] text-white py-4 rounded-xl font-medium"
+      <div className="flex-1 flex flex-col justify-between gap-4 p-4 pt-0 min-h-0">
+        <Card className="flex-1 bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div className="p-5 flex flex-col gap-4 min-h-0">
+            <div>
+              <p className="text-xs text-ios-muted mb-1">Project type</p>
+              <Select value={projectType} onValueChange={setProjectType}>
+                <SelectTrigger className="ios-input bg-white">
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Academic">Academic</SelectItem>
+                  <SelectItem value="Business">Business</SelectItem>
+                  <SelectItem value="Technical">Technical</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="flex-1">
+                <p className="text-xs text-ios-muted mb-1">Priority</p>
+                <Select value={priority} onValueChange={setPriority}>
+                  <SelectTrigger className="ios-input bg-white">
+                    <SelectValue placeholder="Select priority" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="High">High</SelectItem>
+                    <SelectItem value="Medium">Medium</SelectItem>
+                    <SelectItem value="Low">Low</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex-1">
+                <p className="text-xs text-ios-muted mb-1">Timeline</p>
+                <Select value={timeline} onValueChange={setTimeline}>
+                  <SelectTrigger className="ios-input bg-white">
+                    <SelectValue placeholder="Select timeline" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1-2 weeks">1–2 weeks</SelectItem>
+                    <SelectItem value="4-6 weeks">4–6 weeks</SelectItem>
+                    <SelectItem value="8+ weeks">8+ weeks</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="flex-1 min-h-0 flex flex-col">
+              <p className="text-xs text-ios-muted mb-1">What should the AI produce?</p>
+              <Textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="resize-none"
+                style={{ minHeight: "320px" }}
+              />
+            </div>
+          </div>
+        </Card>
+
+        <Button
+          className="w-full justify-center"
+          onClick={() => {
+            const project = {
+              id: initialProject?.id,
+              title: projectType,
+              description,
+            };
+            onSave?.(project);
+            // Pass the description to the parent component
+            onGenerateRoadmap(description);
+          }}
         >
-          📊 GENERATE PROJECT ROADMAP
-        </Button>
-        <Button 
-          variant="outline"
-          className="w-full border-[#E2E8F0] text-[#64748B] py-4 rounded-xl font-medium"
-        >
-          ⚙️ ADVANCED OPTIONS
+          Generate AI plan
         </Button>
       </div>
     </div>
